@@ -12,6 +12,7 @@ Una aplicación completa para la **creación, gestión y seguimiento de torneos 
   - **ADMIN** → Acceso completo.
   - **USUARIO** → Gestión de sus torneos y equipos.
   - **Público** → Visualización de torneos y resultados.
+- **Paginación y filtros en listados** (equipos, torneos, jugadores) para mejor rendimiento y experiencia.
 - **Carga perezosa (Lazy Loading)** para mejorar el rendimiento en la carga de datos.
 - **Interfaz intuitiva** optimizada para organizadores y espectadores.
 
@@ -42,33 +43,40 @@ Una aplicación completa para la **creación, gestión y seguimiento de torneos 
 ## 📂 Estructura del proyecto
 
 ### Backend
+```text
 src/main/java/com/gestordetorneos
-- **controller** # Controladores REST
-- **service** # Lógica de negocio
-- **repository** # Repositorios JPA
-- **model** # Entidades y enums
-- **dto** # Request y Response DTOs
-- **configuration** # ModelMapper, Swagger-UI, ... 
-- **security** # Configuración JWT y roles
+├── 📡 controller/           # Controladores REST (API endpoints)
+├── ⚙️ service/              # Lógica de negocio y reglas del dominio
+├── 🗃 repository/            # Repositorios JPA para acceso a datos
+├── 🏷 model/                # Entidades JPA y enums del dominio
+├── 📦 dto/                  # Objetos de transferencia (Request/Response)
+├── 🔧 configuration/        # Configuraciones (ModelMapper, Swagger, CORS, etc.)
+└── 🔐 security/             # Seguridad JWT, filtros, autenticación y autorización
+```
 
 ### Frontend
-src/app
-├── core
-│ ├── guards
-│ ├── interceptors
-│ ├── models
-│ ├── services
-├── features
-│ ├── home
-│ ├── torneos
-│ ├── login
-│ ├── playoffs
-├── layouts
-│ ├── authLayout
-│ ├── mainLayout
-├── shared
-├── pipes
-
+```text
+src/
+├── 🌐 app/
+│   ├── 🔐 core/
+│   │   ├── 🛡️  guards/          # Protección de rutas
+│   │   ├── ⚙️  interceptors/    # Interceptores HTTP
+│   │   ├── 📦 models/           # Interfaces y tipos
+│   │   └── 🔄 services/         # Servicios compartidos (auth, torneos, otros)
+│   │
+│   ├── 🧩 features/
+│   │   ├── 🏠 home/             # Página de inicio
+│   │   ├── 🏆 torneos/          # Gestión de torneos
+│   │   ├── 🔑 login/            # Autenticación
+│   │   └── 🔄 playoffs/         # Gestión de eliminatorias
+│   │
+│   ├── 🎨 layouts/
+│   │   ├── 🚪 authLayout/       # Layout para login y registro
+│   │   └── 🧱 mainLayout/       # Layout principal con menú y barra superior
+│   │
+│   ├── 🔗 shared/               # Componentes, módulos y utilidades reutilizables
+│   └── 📏 pipes/                # Pipes personalizados (formato de fechas, otros)   
+```
 ---
 
 ## 📜 Patrones y buenas prácticas
@@ -77,7 +85,7 @@ src/app
 - **Repository Pattern** → Acceso a datos desacoplado.
 - **Modularización en Angular** → Componentes standalone y carga perezosa.
 - **Uso de interfaces y clases** para separar modelos de API y modelos internos de la app.
-- **Validaciones personalizadas** en backend (edad mínima/máxima, fechas de torneos, etc.).
+- **Validaciones personalizadas** en backend (edad mínima/máxima, fechas de torneos, otros).
 
 ---
 
